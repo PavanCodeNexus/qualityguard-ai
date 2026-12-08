@@ -1,0 +1,153 @@
+QualityGuard AI - Manufacturing Quality Control Reference Document
+==================================================================
+
+1. NORMAL OPERATING RANGES
+---------------------------
+The following sensor parameters define safe operating conditions for
+typical CNC machining and assembly operations:
+
+Temperature: 55°C to 92°C
+  - Below 55°C may indicate coolant flow issues or insufficient warm-up
+  - Above 92°C risks thermal expansion defects, material hardness changes
+
+Pressure: 1.5 to 5.8 bar
+  - Low pressure: insufficient clamping force, vibration during cutting
+  - High pressure: stress fractures, excessive tool wear
+
+Vibration: 0.05 to 3.2 mm/s RMS
+  - Vibration above 3.2 mm/s indicates bearing wear or imbalance
+  - Excessive vibration is the leading cause of surface finish defects
+
+Spindle Speed: 1,050 to 1,950 RPM
+  - Speed deviation causes dimensional tolerance failures
+  - Gradual speed reduction often indicates spindle bearing wear
+
+Humidity: 22% to 70% relative humidity
+  - High humidity accelerates corrosion on metal parts
+  - Low humidity causes static buildup in electronic components
+
+Power Consumption: 8 to 32 kW
+  - Sudden power spikes indicate jamming or tooling failure
+  - Consistently high power indicates worn cutting tools
+
+Cycle Time: 6 to 20 seconds per unit
+  - Increased cycle time indicates process degradation
+  - Decreased cycle time may sacrifice quality for throughput
+
+Production Rate: 70 to 135 units/hour
+  - Below 70 units/hr: equipment underperformance or blockage
+  - Above 135 units/hr: quality corners may be cut
+
+2. COMMON DEFECT TYPES AND CAUSES
+-----------------------------------
+Surface Finish Defects:
+  - Primary causes: excessive vibration, incorrect cutting speed
+  - Contributing factors: worn tools, insufficient coolant
+
+Dimensional Tolerance Failures:
+  - Primary causes: thermal expansion, speed variations
+  - Contributing factors: material inconsistencies, fixture wear
+
+Internal Voids and Porosity (casting/molding):
+  - Primary causes: temperature instability, pressure fluctuations
+  - Contributing factors: material contamination, cycle time variability
+
+Delamination (composite materials):
+  - Primary causes: incorrect pressure, humidity exposure
+  - Contributing factors: adhesive application temperature
+
+Assembly Misalignment:
+  - Primary causes: fixture wear, robot calibration drift
+  - Contributing factors: part dimensional variations
+
+3. ANOMALY SEVERITY CLASSIFICATION
+------------------------------------
+LOW: Deviation < 10% outside normal range
+  - Continue production, monitor closely
+  - Schedule inspection at next planned maintenance window
+
+MEDIUM: Deviation 10-30% outside normal range
+  - Reduce production speed by 15%
+  - Inspect within 4 hours
+  - Log event for quality record
+
+HIGH: Deviation 30-60% outside normal range
+  - Pause batch, perform immediate inspection
+  - Check for tooling wear or machine calibration
+  - Do not ship product without quality gate review
+
+CRITICAL: Deviation > 60% outside normal range
+  - Emergency stop recommended
+  - Full diagnostic required before restart
+  - All product from last 2 hours should be quarantined
+
+4. PREDICTIVE MAINTENANCE INTERVALS
+--------------------------------------
+CNC Machine Spindle Bearing: Inspect every 500 operating hours
+Hydraulic Seals: Replace every 2000 operating hours
+Conveyor Belt Tension: Check every 250 operating hours
+Robot Joint Lubrication: Every 1000 operating hours
+Coolant System: Flush and replace every 180 days
+Filter Replacement: Every 90 days or when pressure drop > 15%
+
+5. QUALITY CONTROL BEST PRACTICES
+------------------------------------
+SPC (Statistical Process Control):
+  - Maintain control charts for all critical parameters
+  - Set control limits at 3-sigma (99.73% of normal variation)
+  - React to any 7 consecutive points above or below the mean
+
+FMEA (Failure Mode and Effects Analysis):
+  - Review FMEA quarterly
+  - Update after any critical defect event
+  - Cross-reference with field returns data
+
+ISO 9001:2015 Key Requirements:
+  - Document all quality-critical process parameters
+  - Maintain calibration records for all measurement equipment
+  - Conduct management review at least annually
+  - Internal audits every 6 months minimum
+
+6. CORRECTIVE ACTION FRAMEWORK
+---------------------------------
+When defect rate exceeds 5%:
+  1. Identify and quarantine affected product
+  2. Perform root cause analysis (5-Why or Fishbone)
+  3. Implement immediate containment (100% inspection)
+  4. Define and implement permanent corrective action
+  5. Verify effectiveness after 48 hours of production
+  6. Close corrective action report with evidence
+
+7. TEMPERATURE-DEFECT CORRELATION MATRIX
+------------------------------------------
+Temperature 92-100°C  → Hardness variation +15%, dimensional shrinkage
+Temperature 100-110°C → Material phase changes possible, 40% defect risk
+Temperature > 110°C   → Emergency stop, product scrapping likely
+
+For every 5°C above normal maximum:
+  - Tensile strength decreases approximately 2%
+  - Surface roughness increases approximately 8%
+  - Dimensional tolerance degrades by 0.01mm
+
+8. VIBRATION DIAGNOSTIC GUIDE
+--------------------------------
+1× RPM frequency: Unbalance — rebalance rotating component
+2× RPM frequency: Misalignment — realign shafts
+3× RPM and above: Gear mesh or bearing defect — inspect/replace
+
+Vibration trending: 
+  - If RMS vibration increases 25% over 30 days, schedule bearing inspection
+  - If RMS vibration increases 50%, immediate maintenance required
+
+9. PRODUCTION OPTIMIZATION RECOMMENDATIONS
+--------------------------------------------
+Optimal operating point for quality maximization:
+  Temperature:        70-78°C (center of range)
+  Pressure:           3.2-4.0 bar
+  Vibration:          < 1.5 mm/s
+  Speed:              1,400-1,600 RPM
+  Humidity:           40-55% RH
+  Power Consumption:  12-20 kW (efficient range)
+
+Running consistently in center of normal range reduces defect rate by
+approximately 60% compared to operating near range boundaries.

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QualityGuard AI — Intelligent Manufacturing Quality Control</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── Page background: Warm Ivory Cream ── */
+    body { background: #FFF0DC; }
+
+    /* ── Topbar: deep teal on ivory ── */
+    .topbar {
+      background: linear-gradient(135deg, #1686A8 0%, #0f6482 100%);
+      border-bottom: 2px solid #1686A8;
+      box-shadow: 0 2px 10px rgba(22,134,168,0.25);
+    }
+    .topbar-title { color: #FFF0DC; font-size: 1.15rem; }
+    .topbar-sub   { color: #8DB9F0; }
+
+    /* ── Sidebar: dark teal on left ── */
+    .sidebar {
+      background: linear-gradient(180deg, #1E3A4A 0%, #0f2a38 100%);
+      border-right: 1px solid #1686A8;
+    }
+    .sidebar-logo {
+      background: linear-gradient(160deg, #1686A8 0%, #1E3A4A 100%);
+      border-bottom: 1px solid rgba(141,185,240,0.3);
+    }
+    .sidebar-logo .name    { color: #FFF0DC; }
+    .sidebar-logo .tagline { color: #8DB9F0; }
+    .nav-item              { color: #A8C8E8; }
+    .nav-item:hover        { background: rgba(255,240,220,0.08); color: #FFF0DC; }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(22,134,168,0.35), rgba(22,134,168,0.05));
+      color: #FFF0DC;
+      border-left-color: #8DB9F0;
+    }
+    .sidebar-footer { color: #6A8FA0; border-top-color: rgba(141,185,240,0.2); }
+
+    /* ── Main content area: ivory background ── */
+    .main    { background: #FFF0DC; }
+    .content { background: transparent; }
+
+    /* ── Cards: warm white on ivory ── */
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #D4B896;
+      border-top: 2px solid #1686A8;
+      box-shadow: 0 2px 8px rgba(22,134,168,0.08);
+    }
+    .card-title { color: #1686A8; border-left-color: #1686A8; }
+
+    /* ── Metric cards ── */
+    .metric-card {
+      background: #FFFFFF;
+      border: 1px solid #D4B896;
+      border-top: 2px solid rgba(22,134,168,0.5);
+      box-shadow: 0 2px 6px rgba(22,134,168,0.07);
+    }
+    .metric-label { color: #6A8FA0; }
+    .metric-value { color: #1686A8; }
+
+    /* ── Section headers ── */
+    .section-header { color: #1E3A4A; border-left-color: #1686A8; }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: linear-gradient(135deg, #1686A8, #0f6482);
+      color: #FFF0DC;
+      box-shadow: 0 2px 8px rgba(22,134,168,0.3);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #21a8cc, #1686A8);
+      box-shadow: 0 4px 14px rgba(22,134,168,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #1686A8;
+      color: #1686A8;
+    }
+    .btn-outline:hover { background: rgba(22,134,168,0.08); }
+
+    /* ── Tables ── */
+    table { background: #FFFFFF; border-radius: 6px; overflow: hidden; }
+    thead th { background: #E9E8F8; color: #1686A8; }
+    tbody tr:hover { background: #F5E8D0; }
+    tbody td { border-bottom-color: #E8D9C0; }
+
+    /* ── Tabs ── */
+    .tabs { border-bottom-color: #D4B896; }
+    .tab-btn { color: #6A8FA0; }
+    .tab-btn:hover { color: #1E3A4A; }
+    .tab-btn.active { color: #1686A8; border-bottom-color: #1686A8; }
+
+    /* ── Alerts ── */
+    .alert-info    { background: #E9E8F8; border-color: #1686A8; color: #1E3A4A; }
+    .alert-warning { background: #FFF3CD; border-color: #E8A838; color: #7a4f00; }
+    .alert-danger  { background: #FDECEA; border-color: #E85858; color: #7a1515; }
+    .alert-success { background: #E6FAF0; border-color: #4DC995; color: #0d5c35; }
+
+    /* ── Badges ── */
+    .badge-blue { background: #E9E8F8; color: #1686A8; border-color: #8DB9F0; }
+    .badge-grey { background: #F5E8D0; color: #6A8FA0; border-color: #D4B896; }
+
+    /* ── Forms ── */
+    .form-control {
+      background: #FFFFFF;
+      border-color: #D4B896;
+      color: #1E3A4A;
+    }
+    .form-control:focus { border-color: #1686A8; box-shadow: 0 0 0 3px rgba(22,134,168,0.15); }
+    .form-label { color: #2C6680; }
+
+    /* ── Chat ── */
+    .chat-wrap { background: #FFFFFF; border-color: #D4B896; }
+    .chat-msg.user { background: rgba(22,134,168,0.12); border-color: rgba(22,134,168,0.3); color: #1E3A4A; }
+    .chat-msg.assistant { background: #F5F5FF; border-color: #E9E8F8; color: #1E3A4A; }
+    .chat-input { color: #1E3A4A; background: #FFFFFF; }
+    .chat-input-row { border-top-color: #D4B896; background: #FFFFFF; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar-track { background: #FFF0DC; }
+    ::-webkit-scrollbar-thumb { background: #1686A8; border-radius: 3px; }
+
+    /* ── Loading overlay ── */
+    .loading-overlay { background: rgba(255,240,220,0.85); color: #1E3A4A; }
+
+    /* ── Progress bars ── */
+    .progress-bar { background: #E8D9C0; }
+    .progress-fill.blue { background: linear-gradient(90deg, #1686A8, #8DB9F0); }
+
+    /* ── Utility text overrides ── */
+    .text-muted   { color: #6A8FA0; }
+    .text-blue    { color: #1686A8; }
+    .text-powder  { color: #1686A8; }
+    .text-lavender{ color: #9B8DC8; }
+  </style>
+  <!-- Chart.js for charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- Marked.js for markdown in AI responses -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+</head>
+<body>
+
+<!-- ── Sidebar ─────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <span class="icon">🏭</span>
+    <span class="name">QualityGuard AI</span>
+    <span class="tagline">Intelligent Quality Control</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-page="overview">
+      <span class="nav-icon">📊</span> Overview
+    </a>
+    <a class="nav-item" data-page="monitoring">
+      <span class="nav-icon">📡</span> Live Monitoring
+    </a>
+    <a class="nav-item" data-page="analytics">
+      <span class="nav-icon">📈</span> Quality Analytics
+    </a>
+    <a class="nav-item" data-page="prediction">
+      <span class="nav-icon">🔍</span> Defect Prediction
+    </a>
+    <a class="nav-item" data-page="agents">
+      <span class="nav-icon">🤖</span> AI Agents
+    </a>
+    <a class="nav-item" data-page="assistant">
+      <span class="nav-icon">💬</span> AI Assistant
+    </a>
+    <a class="nav-item" data-page="knowledge">
+      <span class="nav-icon">📚</span> Knowledge Base
+    </a>
+    <a class="nav-item" data-page="reports">
+      <span class="nav-icon">📋</span> Reports
+    </a>
+    <a class="nav-item" data-page="settings">
+      <span class="nav-icon">⚙️</span> Settings
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    v1.0.0 · Powered by Gemini AI<br/>
+    <span style="color:var(--accent-amber)">⚠ Sensor data simulated</span>
+  </div>
+</aside>
+
+<!-- ── Main ─────────────────────────────────────────────── -->
+<div class="main">
+  <header class="topbar">
+    <div>
+      <div class="topbar-title" id="page-title">Overview</div>
+      <div class="topbar-sub"  id="page-subtitle">Manufacturing quality intelligence dashboard</div>
+    </div>
+    <div class="topbar-actions">
+      <span id="backend-status" class="badge badge-grey">Checking…</span>
+      <button class="btn btn-outline btn-sm" onclick="refreshCurrentPage()">↻ Refresh</button>
+    </div>
+  </header>
+
+  <main class="content" id="app-content">
+    <!-- pages render here -->
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="js/api.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
